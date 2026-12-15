@@ -97,7 +97,37 @@
     <div id="perPhoto" class="per"></div>
   </section>
 
-  <!--GRADE-->
+  <section id="gradeSec" class="wrap hidden">
+    <div id="gradeMount"></div>
+    <p class="eyebrow">4 · Colour grade</p>
+    <h2 class="h2">A grade drawn from your palette</h2>
+    <p class="lede" style="font-size:16px">Shadow, midtone and highlight toning, white balance and HSL tweaks are derived from the combined palette. Drag across the photo to compare before and after. Export a Lightroom preset (.xmp) and a readable settings sheet.</p>
+    <div class="gwrap">
+      <div>
+        <div id="gStage" class="gstage" aria-label="Before and after preview">
+          <canvas id="gBefore"></canvas><canvas id="gAfter"></canvas>
+          <span class="gl l">Before</span><span class="gl r">After</span><span id="gHandle" class="ghandle"></span>
+        </div>
+        <input id="gSplit" type="range" min="0" max="100" value="50" aria-label="Before / after divider" class="rng">
+        <div id="gThumbs" class="gthumbs"></div>
+      </div>
+      <div>
+        <div class="gctl"><label>Strength <b id="gStrengthV">70%</b><input id="gStrength" type="range" min="0" max="100" value="70" class="rng"></label>
+          <label>Warmth offset <b id="gWarmV">0</b><input id="gWarm" type="range" min="-30" max="30" value="0" class="rng"></label>
+          <label>Tint offset <b id="gTintV">0</b><input id="gTint" type="range" min="-20" max="20" value="0" class="rng"></label>
+          <label>Preset name<input id="gName" type="text" maxlength="60" placeholder="Pammy Palette"></label>
+        </div>
+        <div id="gSheet"></div>
+        <div class="actions">
+          <button class="btn primary" id="gXmp">Download Lightroom .xmp</button>
+          <button class="btn" id="gTxt">Download settings sheet</button>
+          <button class="btn" id="gCopy">Copy settings</button>
+          <button class="btn ghost" id="gReset">Reset</button>
+        </div>
+      </div>
+    </div>
+    <p class="hint"><b>About fidelity:</b> the preview is an in-browser approximation. Lightroom will render the same settings slightly differently, so treat it as a starting point and use the preset's Amount slider to fine-tune. Photos are never uploaded. Import: Lightroom Classic &gt; Develop &gt; Presets &gt; + &gt; Import Presets.</p>
+  </section>
   </div>
 </main>
 
@@ -111,7 +141,7 @@
 <script src="vendor/jspdf.umd.min.js"></script>
 <script src="js/palette.js"></script>
 <script src="js/board.js"></script>
-<!--GRADEJS-->
+<script src="js/grade.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
